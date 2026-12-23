@@ -3,7 +3,8 @@
 ## Unreleased
 
 - A model test measures how often a small AI model repeats a payment after a lost
-  confirmation. Without a reference number it paid twice in 49 of 50 runs.
+  confirmation. Without a reference number it paid twice in 49 of the
+  50 runs in which the first payment had already gone through.
 - M4–M7 now close their SQLite connections, so they also finish on Windows. CI
   runs the tests and all seven experiments there.
 - M3 `failure-semantics` adds a provider- and framework-neutral classification

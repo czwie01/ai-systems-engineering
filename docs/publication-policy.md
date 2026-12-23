@@ -26,7 +26,8 @@ Before committing or opening a pull request, confirm:
 - [ ] All examples, prompts, fixtures, and datasets are synthetic or have clear
       redistribution rights.
 - [ ] No private names, employer/customer identifiers, personal data, private
-      URLs, local absolute paths, or transcript remnants are present.
+      URLs, local absolute paths, or transcript remnants are present. The data
+      of a published model test with made-up inputs is the only exception.
 - [ ] No secret, token, credential, `.env` content, production log, or
       credential-like example value is present.
 - [ ] Commit messages, branch-visible artifacts, and pull request text are safe

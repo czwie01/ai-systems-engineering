@@ -46,11 +46,11 @@ effect a second time.
 In a separate test, a small AI model had to pay an invoice whose confirmation
 was lost. In 150 runs the first payment had already gone through:
 
-| The bank offers | Paid twice |
-| --- | ---: |
-| no reference number | 49 of 50 |
-| a list of booked payments | 32 of 50 |
-| a reference number the model chooses | 3 of 50 |
+| The bank offers | Paid twice | Not paid |
+| --- | ---: | ---: |
+| no reference number | 49 of 50 | 0 |
+| a list of booked payments | 32 of 50 | 0 |
+| a reference number the model chooses | 3 of 50 | 5 |
 
 The list helped little because the model usually paid again first and looked
 afterwards. This is one small model on a home computer; larger models may behave
