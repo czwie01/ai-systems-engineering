@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sqlite3
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
@@ -72,7 +73,7 @@ class PromotionStore:
         return sqlite3.connect(self._path, timeout=5.0)
 
     def _initialize(self) -> None:
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             connection.execute(
                 """
                 CREATE TABLE IF NOT EXISTS authority (
@@ -101,7 +102,7 @@ class PromotionStore:
     def snapshot(self) -> AuthoritySnapshot:
         """Read the current authoritative state."""
 
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             row = connection.execute(
                 """
                 SELECT state, generation, last_actor, last_transition
@@ -140,7 +141,7 @@ class PromotionStore:
 
         self._validate_promotion(observed, target_state)
 
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             connection.execute(
                 """
                 UPDATE authority
@@ -174,7 +175,7 @@ class PromotionStore:
 
         self._validate_promotion(observed, target_state)
 
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             connection.execute("BEGIN IMMEDIATE")
             cursor = connection.execute(
                 """
@@ -239,7 +240,7 @@ class PromotionStore:
 
         self._validate_promotion(observed, target_state)
 
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             connection.execute("BEGIN IMMEDIATE")
             cursor = connection.execute(
                 """
@@ -297,7 +298,7 @@ class PromotionStore:
     ) -> AuthoritySnapshot:
         """Advance authority unconditionally to construct the ABA control."""
 
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             connection.execute(
                 """
                 UPDATE authority

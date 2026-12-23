@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sqlite3
+from contextlib import closing
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
@@ -75,7 +76,7 @@ class NaiveEffectSink:
         self._initialize()
 
     def _initialize(self) -> None:
-        with sqlite3.connect(self._path) as connection:
+        with closing(sqlite3.connect(self._path)) as connection, connection:
             connection.execute(
                 """
                 CREATE TABLE IF NOT EXISTS effects (
@@ -89,7 +90,7 @@ class NaiveEffectSink:
     def apply(self, operation: LogicalOperation) -> None:
         """Apply every attempt without deduplication."""
 
-        with sqlite3.connect(self._path) as connection:
+        with closing(sqlite3.connect(self._path)) as connection, connection:
             connection.execute(
                 """
                 INSERT INTO effects(operation_id, fingerprint)
@@ -101,7 +102,7 @@ class NaiveEffectSink:
     def visible_effect_count(self) -> int:
         """Return the number of visible effects in the synthetic sink."""
 
-        with sqlite3.connect(self._path) as connection:
+        with closing(sqlite3.connect(self._path)) as connection, connection:
             row = connection.execute("SELECT COUNT(*) FROM effects").fetchone()
         assert row is not None
         return int(row[0])
@@ -117,7 +118,7 @@ class IdempotentEffectSink:
         self._initialize()
 
     def _initialize(self) -> None:
-        with sqlite3.connect(self._path) as connection:
+        with closing(sqlite3.connect(self._path)) as connection, connection:
             connection.execute(
                 """
                 CREATE TABLE IF NOT EXISTS effects (
@@ -142,7 +143,7 @@ class IdempotentEffectSink:
 
         fingerprint = operation_fingerprint(operation)
 
-        with sqlite3.connect(self._path) as connection:
+        with closing(sqlite3.connect(self._path)) as connection, connection:
             connection.execute("BEGIN IMMEDIATE")
             row = connection.execute(
                 """
@@ -194,7 +195,7 @@ class IdempotentEffectSink:
     def expire(self, operation_id: str) -> None:
         """Remove idempotency knowledge without removing the visible effect."""
 
-        with sqlite3.connect(self._path) as connection:
+        with closing(sqlite3.connect(self._path)) as connection, connection:
             connection.execute(
                 """
                 DELETE FROM idempotency_records
@@ -206,7 +207,7 @@ class IdempotentEffectSink:
     def visible_effect_count(self) -> int:
         """Return the number of application-visible effects admitted by the sink."""
 
-        with sqlite3.connect(self._path) as connection:
+        with closing(sqlite3.connect(self._path)) as connection, connection:
             row = connection.execute("SELECT COUNT(*) FROM effects").fetchone()
         assert row is not None
         return int(row[0])
