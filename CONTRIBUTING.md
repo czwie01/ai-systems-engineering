@@ -13,8 +13,9 @@ prevent it or make it visible.
 3. Keep reusable capabilities independent of providers and frameworks.
 4. Complete the publication policy's pre-publication checklist.
 
-Do not submit private or production-derived material, credentials, raw AI
-transcripts, or claims unsupported by checked-in evidence.
+Do not submit private or production-derived material, credentials, or claims
+unsupported by checked-in evidence. Raw AI transcripts are allowed only as the
+data of a published model test that uses made-up inputs.
 
 ## Local validation
 

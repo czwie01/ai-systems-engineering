@@ -7,7 +7,7 @@ arrives, so it tries again. Was the invoice paid twice?
 
 This repository holds seven small Python programs. Each shows one way work done
 by AI assistants can go wrong, and a rule that prevents it or makes it visible.
-Once installed they run offline. No AI model takes part, and you need no API key.
+Once installed they run offline. No AI model takes part in them, and you need no API key.
 
 ## Try it
 
@@ -41,6 +41,22 @@ database. Its output also shows where the protection ends. If the retry uses a
 new reference number, or the stored number has been deleted, the operation takes
 effect a second time.
 
+## What a real model did
+
+In a separate test, a small AI model had to pay an invoice whose confirmation
+was lost. In 150 runs the first payment had already gone through:
+
+| The bank offers | Paid twice | Not paid |
+| --- | ---: | ---: |
+| no reference number | 49 of 50 | 0 |
+| a list of booked payments | 32 of 50 | 0 |
+| a reference number the model chooses | 3 of 50 | 5 |
+
+The list helped little because the model usually paid again first and looked
+afterwards. This is one small model on a home computer; larger models may behave
+differently. The [model test](experiments/ambiguous-completion/model-test) has
+every transcript, the method and the limits.
+
 ## The seven experiments
 
 | Question | Experiment |
@@ -67,7 +83,8 @@ assumes and what it does not prove. The programs are in
 
 - It is not a library to build on and not ready for production use. This is an
   early (alpha) version with no stable API and no PyPI package.
-- It does not show how a real AI model behaves. That test is planned.
+- It does not show how AI models behave in general. The model test covers one
+  small model and one situation.
 - None of the seven programs stops a real process. A separate
   [crash test](experiments/failure-semantics/characterization/RESULTS.md) does,
   using LangGraph and Microsoft Agent Framework, two frameworks for AI
@@ -85,7 +102,7 @@ A planned entry is not evidence that it will hold.
 | M1, M2 | `evidence-contracts`, `evaluation-oracle-integrity` | released in [v0.1.0](https://github.com/czwie01/ai-systems-engineering/tree/v0.1.0) |
 | M3 to M7 | the other five experiments | available, not yet in a release |
 | S0 | [assessment](docs/m1-m7-synthesis-and-promotion-map.md) of what each result is good for | complete |
-| Model test | how often a real AI model repeats a payment, with and without a reference number | planned |
+| Model test | [how often a small AI model repeats a payment](experiments/ambiguous-completion/model-test) | available, not yet in a release |
 | v0.2 | release of M3 to M5: Reliable AI Execution | planned |
 | S1 | try the ideas in real applications | planned |
 | S2 | check which existing tools already provide each protection | planned |

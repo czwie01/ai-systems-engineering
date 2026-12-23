@@ -92,6 +92,9 @@ uv run ai-systems run ambiguous-completion
 The experiment is deterministic, offline, provider-free, and uses only the
 Python standard library.
 
+A separate [model test](model-test/README.md) shows how one small AI model
+behaved in this situation. It needs a local model and is not part of the command above.
+
 ## Demonstrated guarantee
 
 Under the explicit assumptions above, retries of one logical operation produce
