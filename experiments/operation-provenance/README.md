@@ -106,7 +106,7 @@ M5 does not establish:
 - concurrency control or stale-actor fencing (M6);
 - committed-intent delivery or durable dispatch (M7);
 - a universal event-sourcing architecture;
-- that the Control Plane must own this journal.
+- that a shared state service must own this journal.
 
 A production owner can map these semantic fields onto an existing workflow
 history, provider receipt, database, event log, or other evidence store if that

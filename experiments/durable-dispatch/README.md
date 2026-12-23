@@ -153,7 +153,7 @@ M7 does not establish:
 - an atomic transaction across unrelated databases/services;
 - that every queue/workflow provider has equivalent semantics;
 - that Temporal, a broker, CDC, or a custom outbox is the preferred runtime;
-- that the Agentic Control Plane must own the dispatch authority.
+- that a shared state service must own the dispatch authority.
 
 The single-store atomicity assumption matters. If authoritative state lives in
 one system and the dispatch/workflow start lives in another, the dual-write

@@ -110,13 +110,12 @@ naturally M7 durable dispatch or a demonstrated need for distributed durable
 workflow execution. It is not justified by R3 as a fix for external-effect
 exactly-once semantics.
 
-## Control Plane routing
+## Is a shared state service needed?
 
-Under the Control Plane requirement-admission test, this slice currently shows
-an **execution-continuation** problem plus an **application operation identity**
-requirement. It does not establish a need for `DURABLE_SHARED_AUTHORITY`.
+This slice currently shows an **execution-continuation** problem plus an **application operation identity**
+requirement. It does not establish a need for a durable shared authority.
 
-Escalation to Control Plane shared authority would require later evidence that
+Moving to a shared state service would require later evidence that
 multiple independent actors must agree on one authoritative operation state,
 that provider/framework ownership plus thin composition is insufficient, and
 that stale actors must be fenced.

@@ -4,7 +4,7 @@
 - Date: 2026-09-22
 - Source: executable M1–M7 experiments and `docs/guarantees.md`
 - Decision scope: what the completed experiment sequence justifies next
-- Non-decision: no runtime, framework, Control Plane, or reusable API is selected here
+- Non-decision: no runtime, framework, shared state service, or reusable API is selected here
 
 ## Why this synthesis exists
 
@@ -47,8 +47,8 @@ A disposition is a next-decision category, not a maturity score.
 | M3 `failure-semantics` | Equivalent effect-visibility/completion observations map to the same provider/framework-independent completion class. | **CORE_CANDIDATE** | future `ai_systems` execution primitive | One or more real provider/effect adapters must demonstrate that the required observations can be obtained authoritatively; unknown observation must remain explicit rather than guessed. |
 | M4 `ambiguous-completion` | Stable logical operation identity plus immutable content and retained atomic idempotency state gives at-most-one application-visible effect across retry while that record is retained. | **CONTRACT_CANDIDATE** | effect-boundary/runtime contract; small identifiers/types may later be core | Validate at least one real provider with native idempotency and one boundary that requires wrapping/composition. Record retention semantics explicitly. |
 | M5 `operation-provenance` | A minimal durable history can distinguish recovered retry from direct success and retain attempts, observations, recovery decisions, effect identity, and final disposition. | **CONTRACT_CANDIDATE** | audit/evidence contract; map onto existing workflow history, telemetry, or consumer storage | Exercise in at least two different runtimes/consumers; prove the fields can map to existing maintained observability/workflow surfaces without creating a duplicate event store. |
-| M6 `concurrent-promotion` | Atomic compare-and-swap on source state plus monotonic generation accepts at most one competing transition from one observed generation and rejects ABA-stale actors. | **CONTRACT_CANDIDATE** | portable authority semantics; likely Workflow Kit consumer, with runtime realization in an existing authoritative store or admitted Control Plane state | Real multi-actor consumer evidence; characterize the authoritative store's conditional-write/fencing semantics; do not infer a Control Plane requirement until the admission test is satisfied. |
-| M7 `durable-dispatch` | Atomic authority+intent commit plus retained pending intent and eventual rescan prevents committed dispatch intent from silently disappearing before acknowledgement. | **COMPOSE_EXISTING** | transactional outbox/CDC/durable workflow runtime; Control Plane only if a consumer requires shared durable dispatch authority | Characterize maintained mechanisms against the contract, including Temporal and database/broker compositions; test effect-before-ack replay together with M4. No custom queue is justified by M7 alone. |
+| M6 `concurrent-promotion` | Atomic compare-and-swap on source state plus monotonic generation accepts at most one competing transition from one observed generation and rejects ABA-stale actors. | **CONTRACT_CANDIDATE** | portable authority semantics; likely consumed by a workflow layer, with runtime realization in an existing authoritative store or a shared state service | Real multi-actor consumer evidence; characterize the authoritative store's conditional-write/fencing semantics; do not infer that a shared state service is needed until that evidence exists. |
+| M7 `durable-dispatch` | Atomic authority+intent commit plus retained pending intent and eventual rescan prevents committed dispatch intent from silently disappearing before acknowledgement. | **COMPOSE_EXISTING** | transactional outbox/CDC/durable workflow runtime; a shared state service only if a consumer requires shared durable dispatch authority | Characterize maintained mechanisms against the contract, including Temporal and database/broker compositions; test effect-before-ack replay together with M4. No custom queue is justified by M7 alone. |
 
 ## What should actually become reusable code now?
 
@@ -108,6 +108,16 @@ Exit:
 - no experiment result is silently treated as production architecture;
 - downstream evidence gaps are named.
 
+### Model test — M4 with a real AI model
+
+Let a real model handle a payment whose confirmation is lost, and count how
+often it repeats the payment with and without a stable operation id. This
+measures the M4 contract in use. It adds no new invariant, so it is not an M8.
+
+Exit:
+- raw results are published, including failed runs;
+- the write-up names the model, its settings and the number of runs.
+
 ### S1 — Real-consumer validation
 
 Run selected contracts against at least three genuinely different consumers.
@@ -163,11 +173,11 @@ Exit:
 Route only validated results:
 
 - tiny provider-neutral mechanisms -> `ai-systems-engineering` reusable core;
-- portable workflow/authority semantics -> Workflow Kit under its own promotion
-  gate;
-- reusable procedures -> Skills Library;
-- external capability facts -> Engineering Radar;
-- admitted shared durable runtime state -> Control Plane;
+- portable workflow/authority semantics -> the workflow layer that uses them;
+- reusable procedures -> written guides;
+- external capability facts -> the runtime comparison from S2;
+- shared durable runtime state -> an existing shared state service, if one is
+  needed;
 - creative/product/domain policy -> consumer repository.
 
 A public experiment may stay an experiment indefinitely; promotion is not a
@@ -253,8 +263,9 @@ checkpointing, or conditional-write machinery inside a bespoke agent framework.
 
 ## Immediate next tasks
 
-1. Validate this promotion map against real consumers.
-2. Characterize maintained runtimes against M3–M7 at capability level.
-3. Route the supported portable semantics to their canonical owners.
-4. Prepare v0.2 as a publication checkpoint once the synthesis is accepted.
-5. Do not add M8 until S1/S2 exposes a concrete residual invariant.
+1. Run the model test.
+2. Validate this promotion map against real consumers.
+3. Characterize maintained runtimes against M3–M7 at capability level.
+4. Route the supported portable semantics to their canonical owners.
+5. Prepare v0.2 as a publication checkpoint once the synthesis is accepted.
+6. Do not add M8 until S1/S2 exposes a concrete residual invariant.

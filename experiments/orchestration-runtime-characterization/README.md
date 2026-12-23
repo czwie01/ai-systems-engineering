@@ -80,4 +80,4 @@ it does not select a framework or establish a reusable project guarantee.
 This fixture does not test model quality, agent delegation, hosted services,
 distributed workers, production durability, MCP, OpenTelemetry exporters, or
 multi-machine coordination. It does not establish that either framework is
-preferred for the Agentic Engineering OS.
+preferred.

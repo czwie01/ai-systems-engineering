@@ -125,5 +125,5 @@ failure immediately before and after one externally visible operation, then
 compare the native framework recovery semantics with an explicit durable
 execution substrate only if the native result leaves a material gap.
 
-No reusable core, Control Plane runtime, framework preference, or new repository
+No reusable core, shared state service, framework preference, or new repository
 is justified by R2 alone.

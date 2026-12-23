@@ -134,7 +134,7 @@ M6 does not establish:
 - that an external provider supports equivalent compare-and-swap semantics;
 - Git merge-conflict prevention;
 - durable dispatch of accepted work (M7);
-- that the Agentic Control Plane must own the authoritative record.
+- that a shared state service must own the authoritative record.
 
 If multiple systems must agree on the same generation but no existing
 authoritative store can atomically fence stale actors, that becomes evidence for

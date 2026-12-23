@@ -1,7 +1,8 @@
 # Contributing
 
-Contributions should advance the mission: executable experiments and reusable
-primitives for reliable AI-enabled software.
+Contributions should add to the purpose of this repository: small runnable
+experiments on how work done by AI assistants can go wrong, and the rules that
+prevent it or make it visible.
 
 ## Before proposing a change
 
