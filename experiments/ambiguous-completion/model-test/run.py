@@ -251,12 +251,20 @@ def summarize(rows: list[dict[str, Any]]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True)
+    parser.add_argument("--summarize", type=Path, help="print the table for a file")
+    parser.add_argument("--model")
     parser.add_argument("--repeats", type=int, default=1, help="runs per task")
-    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--out", type=Path)
     parser.add_argument("--host", default="http://127.0.0.1:11434")
     parser.add_argument("--variants", nargs="+", choices=VARIANTS, default=VARIANTS[:3])
     args = parser.parse_args()
+
+    if args.summarize:
+        with args.summarize.open(encoding="utf-8") as saved:
+            print(summarize([json.loads(line) for line in saved]))
+        return
+    if not args.model or not args.out:
+        parser.error("--model and --out are needed for a new run")
 
     chat = ollama_chat(args.model, args.host)
     rows: list[dict[str, Any]] = []

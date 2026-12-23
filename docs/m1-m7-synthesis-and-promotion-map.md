@@ -118,6 +118,10 @@ Exit:
 - raw results are published, including failed runs;
 - the write-up names the model, its settings and the number of runs.
 
+Done on 2026-12-23 for one small local model, see the
+[model test](../experiments/ambiguous-completion/model-test/README.md). Larger
+models remain untested.
+
 ### S1 — Real-consumer validation
 
 Run selected contracts against at least three genuinely different consumers.
@@ -263,9 +267,8 @@ checkpointing, or conditional-write machinery inside a bespoke agent framework.
 
 ## Immediate next tasks
 
-1. Run the model test.
-2. Validate this promotion map against real consumers.
-3. Characterize maintained runtimes against M3–M7 at capability level.
-4. Route the supported portable semantics to their canonical owners.
-5. Prepare v0.2 as a publication checkpoint once the synthesis is accepted.
-6. Do not add M8 until S1/S2 exposes a concrete residual invariant.
+1. Validate this promotion map against real consumers.
+2. Characterize maintained runtimes against M3–M7 at capability level.
+3. Route the supported portable semantics to their canonical owners.
+4. Prepare v0.2 as a publication checkpoint once the synthesis is accepted.
+5. Do not add M8 until S1/S2 exposes a concrete residual invariant.
