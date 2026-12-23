@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sqlite3
+from contextlib import closing
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
@@ -77,7 +78,7 @@ class DispatchStore:
         return sqlite3.connect(self._path)
 
     def _initialize(self) -> None:
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             connection.execute(
                 """
                 CREATE TABLE IF NOT EXISTS authority (
@@ -108,7 +109,7 @@ class DispatchStore:
     def authority(self) -> AuthorityView:
         """Read the current authoritative state."""
 
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             row = connection.execute(
                 """
                 SELECT state, generation
@@ -122,7 +123,7 @@ class DispatchStore:
     def commit_authority_only(self) -> None:
         """Naive first half of a dual write."""
 
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             connection.execute(
                 """
                 UPDATE authority
@@ -135,7 +136,7 @@ class DispatchStore:
     def insert_dispatch(self, intent: DispatchIntent) -> None:
         """Naive second half of a dual write."""
 
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             connection.execute(
                 """
                 INSERT INTO outbox(
@@ -158,7 +159,7 @@ class DispatchStore:
     def commit_with_outbox(self, intent: DispatchIntent) -> None:
         """Atomically commit authoritative state plus durable dispatch intent."""
 
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             connection.execute("BEGIN IMMEDIATE")
             connection.execute(
                 """
@@ -190,7 +191,7 @@ class DispatchStore:
     def pending(self) -> tuple[DispatchRecord, ...]:
         """Return retained unacknowledged work."""
 
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             rows = connection.execute(
                 """
                 SELECT dispatch_id, effect_name, payload, status, effect_id
@@ -217,7 +218,7 @@ class DispatchStore:
     def record(self, dispatch_id: str) -> DispatchRecord | None:
         """Read one durable dispatch record."""
 
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             row = connection.execute(
                 """
                 SELECT dispatch_id, effect_name, payload, status, effect_id
@@ -242,7 +243,7 @@ class DispatchStore:
     def acknowledge(self, dispatch_id: str, effect_id: str) -> None:
         """Acknowledge only after the external effect boundary reports success."""
 
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             cursor = connection.execute(
                 """
                 UPDATE outbox

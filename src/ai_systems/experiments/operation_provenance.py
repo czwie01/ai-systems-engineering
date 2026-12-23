@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from contextlib import closing
 from dataclasses import dataclass, replace
 from enum import StrEnum
 from pathlib import Path
@@ -121,7 +122,7 @@ class ProvenanceJournal:
         self._initialize()
 
     def _initialize(self) -> None:
-        with sqlite3.connect(self._path) as connection:
+        with closing(sqlite3.connect(self._path)) as connection, connection:
             connection.execute(
                 """
                 CREATE TABLE IF NOT EXISTS provenance_events (
@@ -153,7 +154,7 @@ class ProvenanceJournal:
                 event.final_disposition.value if event.final_disposition else None
             ),
         }
-        with sqlite3.connect(self._path) as connection:
+        with closing(sqlite3.connect(self._path)) as connection, connection:
             connection.execute(
                 """
                 INSERT INTO provenance_events(sequence, event_json)
@@ -165,7 +166,7 @@ class ProvenanceJournal:
     def read(self) -> tuple[ProvenanceEvent, ...]:
         """Read the durable history in sequence order."""
 
-        with sqlite3.connect(self._path) as connection:
+        with closing(sqlite3.connect(self._path)) as connection, connection:
             rows = connection.execute(
                 """
                 SELECT event_json

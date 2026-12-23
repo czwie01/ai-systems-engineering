@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- M4–M7 now close their SQLite connections, so they also finish on Windows. CI
+  runs the tests and all seven experiments there.
 - M3 `failure-semantics` adds a provider- and framework-neutral classification
   for observable completion state: `definite-no-effect`,
   `ambiguous-completion`, and `completion-recorded`.
