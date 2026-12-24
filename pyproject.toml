@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "ai-systems-engineering"
-version = "0.1.0"
+version = "0.2.0"
 description = "Small runnable experiments on how work done by AI assistants can go wrong, and the rules that help."
 readme = "README.md"
 requires-python = ">=3.13"

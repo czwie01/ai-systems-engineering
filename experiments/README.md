@@ -10,5 +10,5 @@ inconclusive observations remain valid evidence and must not be rewritten as
 success.
 
 All seven registered experiments are available. v0.1.0 contains
-`evidence-contracts` (M1) and `evaluation-oracle-integrity` (M2); the other
-five came later. `uv run ai-systems list` shows their current status.
+`evidence-contracts` (M1) and `evaluation-oracle-integrity` (M2); v0.2.0 adds
+the other five. `uv run ai-systems list` shows their current status.
