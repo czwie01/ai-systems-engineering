@@ -83,7 +83,7 @@ and what effect identity resulted.
 ### M7 — durable-dispatch
 
 R3 did not test whether committed dispatch intent can be silently lost before
-any worker/runtime receives it. M7 remains separate and planned.
+any worker/runtime receives it. M7 is a separate experiment (`durable-dispatch`).
 
 ### M6 — concurrent-promotion
 

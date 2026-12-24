@@ -20,7 +20,7 @@ tested.
 
 v0.1.0 — Evidence & Evaluation contains the M1 and M2 guarantees below. They
 are complementary: a valid evidence relationship is not a passing
-claim-support verdict. Post-v0.1 development adds M3 through M7. M0 remains
+claim-support verdict. v0.2.0 adds M3 through M7. M0 remains
 the repository and discovery foundation.
 
 M1 adds one demonstrated evidence relationship guarantee:

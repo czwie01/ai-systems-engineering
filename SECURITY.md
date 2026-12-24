@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-The current version line is 0.1.x. This is an Alpha reference boundary, not a
+The current version line is 0.2.x. This is an Alpha reference boundary, not a
 1.x compatibility promise. Security fixes are applied to the default branch;
 no older version line currently receives separate support.
 

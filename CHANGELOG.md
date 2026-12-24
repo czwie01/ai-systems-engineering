@@ -1,39 +1,36 @@
 # Changelog
 
-## Unreleased
+## v0.2.0 — Seven experiments and a model test
 
-- A model test measures how often a small AI model repeats a payment after a lost
-  confirmation. Without a reference number it paid twice in 49 of the
-  50 runs in which the first payment had already gone through.
-- M4–M7 now close their SQLite connections, so they also finish on Windows. CI
-  runs the tests and all seven experiments there.
-- M3 `failure-semantics` adds a provider- and framework-neutral classification
-  for observable completion state: `definite-no-effect`,
-  `ambiguous-completion`, and `completion-recorded`.
-- The optional crash-boundary characterization connects that vocabulary to
-  LangGraph and Microsoft Agent Framework without adding either framework to the
-  default dependency set.
-- M4 `ambiguous-completion` demonstrates the stable logical-operation identity
-  and durable atomic idempotency assumptions under which replay produces at most
-  one application-visible effect while the idempotency record is retained,
-  rejects conflicting id reuse, and explicitly demonstrates that pruning the
-  record ends that guarantee.
-- M5 `operation-provenance` demonstrates the minimal durable audit fields
-  needed to distinguish a recovered retry from an otherwise identical final
-  summary, including attempt identity, completion observations, recovery
-  decisions, effect identity, and final disposition.
-- M6 `concurrent-promotion` demonstrates that an atomic generation-fenced
-  compare-and-swap accepts at most one competing transition from one observed
-  generation, while the naive stale-write and ABA controls expose why state
-  values alone are insufficient.
-- M7 `durable-dispatch` demonstrates a transactional-outbox-style durable
-  handoff: authoritative state plus dispatch intent survive process failure when
-  committed atomically, while effect-before-ack replay composes with M4
-  idempotency.
-- The planned M1–M7 experiment sequence is now executable. Promotion into a
-  reusable core and production runtime selection remain separate decisions;
-  M3–M7 still do not claim exactly-once delivery/execution, distributed
-  consensus, cross-database atomicity, or bounded liveness.
+New experiments:
+
+- M3 `failure-semantics`: sorts failures of different services into the same
+  three classes: nothing happened, unclear, or recorded as done. It ignores each
+  service's own error name and uses two facts: did the action take effect, and
+  was it recorded as done? Both must be known and correct. An optional crash
+  test covers LangGraph and Microsoft Agent Framework.
+- M4 `ambiguous-completion`: an operation that is retried with the same number
+  takes effect at most once in total, as long as the record of that number is
+  kept.
+- M5 `operation-provenance`: the few fields a log needs to show afterwards that
+  something was retried.
+- M6 `concurrent-promotion`: of two competing changes based on the same version
+  of an entry, at most one is accepted, if the version is checked and the change
+  is saved in a single step.
+- M7 `durable-dispatch`: a decision and the order to act on it are saved
+  together, so a crash does not lose the order. Something still has to pick it
+  up after a restart. It may then be sent twice, which the M4 rule catches.
+
+Also new:
+
+- A model test: one small AI model paid a made-up invoice twice in 49 of 50 runs
+  when it had no reference number and the first payment had gone through but its
+  confirmation was lost.
+- All seven experiments also run on Windows, and CI checks this.
+
+Still an early (alpha) version without a stable API or a PyPI package. It does
+not show exactly-once execution, agreement between several machines, one change
+that spans several databases, or that an action happens within a certain time.
 
 ## v0.1.0 — Evidence & Evaluation
 

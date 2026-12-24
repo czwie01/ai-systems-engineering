@@ -100,14 +100,13 @@ A planned entry is not evidence that it will hold.
 | Milestone | Content | Status |
 | --- | --- | --- |
 | M1, M2 | `evidence-contracts`, `evaluation-oracle-integrity` | released in [v0.1.0](https://github.com/czwie01/ai-systems-engineering/tree/v0.1.0) |
-| M3 to M7 | the other five experiments | available, not yet in a release |
+| M3 to M7 | the other five experiments | released in [v0.2.0](https://github.com/czwie01/ai-systems-engineering/tree/v0.2.0) |
 | S0 | [assessment](docs/m1-m7-synthesis-and-promotion-map.md) of what each result is good for | complete |
-| Model test | [how often a small AI model repeats a payment](experiments/ambiguous-completion/model-test) | available, not yet in a release |
-| v0.2 | release of M3 to M5: Reliable AI Execution | planned |
+| Model test | [how often a small AI model repeats a payment](experiments/ambiguous-completion/model-test) | released in [v0.2.0](https://github.com/czwie01/ai-systems-engineering/tree/v0.2.0) |
 | S1 | try the ideas in real applications | planned |
 | S2 | check which existing tools already provide each protection | planned |
 | S3 | move what holds up into reusable code or written rules | planned |
-| v0.3 | release of M6 and M7: Safe Agentic State Changes | planned |
+| v0.3 | release of the results from S1 and S2 | planned |
 
 The [changelog](CHANGELOG.md) records what changed.
 

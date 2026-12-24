@@ -191,13 +191,15 @@ required terminal state.
 
 Treat releases and reusable-API promotion as separate axes.
 
-**v0.2 — Reliable AI Execution**
-- publication boundary for M3–M5 plus the synthesis;
-- may ship with zero newly promoted stable library API;
-- must preserve the Alpha/non-production caveat.
+**v0.2.0 — Seven experiments and a model test**
+- publication boundary for M3–M7, the synthesis and the model test;
+- ships with zero newly promoted stable library API;
+- preserves the Alpha/non-production caveat.
 
-**v0.3 — Safe Agentic State Changes**
-- publication boundary for M6–M7 plus consumer/runtime validation evidence;
+M6 and M7 were first planned for v0.3. They are complete, so they ship now.
+
+**v0.3**
+- publication boundary for the consumer and runtime evidence from S1 and S2;
 - must distinguish demonstrated semantics from whichever runtime realizations
   are selected later.
 
@@ -270,5 +272,4 @@ checkpointing, or conditional-write machinery inside a bespoke agent framework.
 1. Validate this promotion map against real consumers.
 2. Characterize maintained runtimes against M3–M7 at capability level.
 3. Route the supported portable semantics to their canonical owners.
-4. Prepare v0.2 as a publication checkpoint once the synthesis is accepted.
-5. Do not add M8 until S1/S2 exposes a concrete residual invariant.
+4. Do not add M8 until S1/S2 exposes a concrete residual invariant.
