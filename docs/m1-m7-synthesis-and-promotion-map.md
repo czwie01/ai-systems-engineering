@@ -99,6 +99,12 @@ natively and still require composition for others.
 
 ## Post-M7 roadmap
 
+> Update, 25 December 2026: S1 to S3, v0.3 and the tasks at the end of this page
+> are no longer planned and were not done. Other projects have tested whether
+> some agent frameworks and tool servers repeat an action; the
+> [README](../README.md#testing-your-own-agent) links to them. They do not cover
+> everything listed here. The sections stay as a record of the plan.
+
 ### S0 — Synthesis and promotion map
 
 This document.
@@ -251,7 +257,7 @@ References:
   https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/pyproject.toml
 
 These references support the **portability and sourcing principle**. They do not
-establish semantic fit; S2 runtime conformance exists to test that separately.
+establish semantic fit; S2 was meant to test that separately.
 
 ## Runtime-selection implication
 

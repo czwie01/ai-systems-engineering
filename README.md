@@ -93,20 +93,33 @@ assumes and what it does not prove. The programs are in
 
 The [guarantee model](docs/guarantees.md) lists every guarantee with its limits.
 
-## Roadmap
+## Testing your own agent
 
-A planned entry is not evidence that it will hold.
+This repository explains the problem with small examples. To test your own
+agent, look at these projects. Each acts out the case where a tool's reply gets
+lost, then checks how often the action really happened:
 
-| Milestone | Content | Status |
-| --- | --- | --- |
-| M1, M2 | `evidence-contracts`, `evaluation-oracle-integrity` | released in [v0.1.0](https://github.com/czwie01/ai-systems-engineering/tree/v0.1.0) |
-| M3 to M7 | the other five experiments | released in [v0.2.0](https://github.com/czwie01/ai-systems-engineering/tree/v0.2.0) |
-| S0 | [assessment](docs/m1-m7-synthesis-and-promotion-map.md) of what each result is good for | complete |
-| Model test | [how often a small AI model repeats a payment](experiments/ambiguous-completion/model-test) | released in [v0.2.0](https://github.com/czwie01/ai-systems-engineering/tree/v0.2.0) |
-| S1 | try the ideas in real applications | planned |
-| S2 | check which existing tools already provide each protection | planned |
-| S3 | move what holds up into reusable code or written rules | planned |
-| v0.3 | release of the results from S1 and S2 | planned |
+- [agent-crashtest by munendra07-tech](https://github.com/munendra07-tech/agent-crashtest)
+  gives your agent a made-up refund tool and counts the refunds. It can also
+  stop and restart your agent.
+- [agent-crashtest by trailofblocks](https://github.com/trailofblocks/agent-crashtest)
+  is a different project with the same name. It can also make tools slow or
+  garble their replies.
+- [oncecall](https://github.com/JASHD12/oncecall) checks the tool servers an
+  agent uses and has tested several agent frameworks. Use a test server, because
+  it really runs the actions.
+
+These descriptions follow each project's own documentation on 25 December 2026.
+None of the three was run here.
+
+## Status
+
+All seven experiments and the model test are released in
+[v0.2.0](https://github.com/czwie01/ai-systems-engineering/tree/v0.2.0).
+Nothing further is planned. The old plan was to try the ideas in real
+applications and to compare existing tools. It was dropped without being done.
+Others have already tested part of it: whether agent frameworks repeat an
+action.
 
 The [changelog](CHANGELOG.md) records what changed.
 
