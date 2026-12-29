@@ -195,8 +195,7 @@ M7 closes the planned M1–M7 experiment sequence. It composes with:
 - M6 when committing dispatch intent follows a generation-fenced authoritative
   promotion.
 
-After M7, the next step is not an automatic M8. The repository should synthesize
-which semantics are genuinely reusable, validate them in real consumers, and
-characterize existing maintained runtimes such as Temporal against the
-demonstrated contracts before deciding whether any new runtime component is
-needed.
+After M7, an [assessment](../../docs/m1-m7-synthesis-and-promotion-map.md)
+sorted out which semantics are reusable. Trying them in real applications and
+comparing existing runtimes such as Temporal is no longer planned and was not
+done.

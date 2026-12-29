@@ -96,8 +96,8 @@ The [guarantee model](docs/guarantees.md) lists every guarantee with its limits.
 ## Testing your own agent
 
 This repository explains the problem with small examples. To test your own
-agent, look at these projects. Each acts out the case where a tool's reply gets
-lost, then checks how often the action really happened:
+agent or its tools, look at these projects. Each acts out the case where a
+tool's reply gets lost, then checks how often the action really happened:
 
 - [agent-crashtest by munendra07-tech](https://github.com/munendra07-tech/agent-crashtest)
   gives your agent a made-up refund tool and counts the refunds. It can also
