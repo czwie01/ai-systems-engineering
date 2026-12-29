@@ -196,6 +196,6 @@ M7 closes the planned M1–M7 experiment sequence. It composes with:
   promotion.
 
 After M7, an [assessment](../../docs/m1-m7-synthesis-and-promotion-map.md)
-sorted out which semantics are reusable. Trying them in real applications and
+named which semantics might be reusable. Trying them in real applications and
 comparing existing runtimes such as Temporal is no longer planned and was not
 done.
